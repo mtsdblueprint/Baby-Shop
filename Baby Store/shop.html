@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - SDT Baby Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/shop.css">
+</head>
+
+<body>
+
+    <nav class="glass-nav">
+        <div class="logo-container">
+            <img src="images/SDT.jpeg" alt="SDT Baby Store Logo" class="main-logo">
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html" class="active">Shop</a></li>
+            <li><a href="catogory.html">Categories</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html" class="cart-icon"><i class="fa-solid fa-cart-shopping"></i> <span
+                        id="cart-count">0</span></a></li>
+        </ul>
+    </nav>
+
+    <section class="shop-page-container">
+        <div class="shop-header">
+            <h1 id="shop-title">Our Full Collection</h1>
+            <p>පොඩ්ඩන්ට අවශ්‍ය උසස්ම තත්ත්වයේ නිෂ්පාදන මෙතැනින් තෝරාගන්න</p>
+        </div>
+
+        <div class="product-grid">
+            <!-- --- CLOTHING (5 Items) --- -->
+            <div class="product-card" data-category="clothing">
+                <div class="badge">New</div>
+                <img src="images/clothing1.webp" alt="Baby Clothes">
+                <div class="product-info">
+                    <h3>Cute Angel Premium Set</h3>
+                    <p class="price">Rs. 3,450.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="clothing">
+                <img src="images/clothin2.avif" alt="Baby Frock">
+                <div class="product-info">
+                    <h3>Cotton Summer Frock</h3>
+                    <p class="price">Rs. 2,200.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="clothing">
+                <img src="images/clothing3.jpeg" alt="Baby Romper">
+                <div class="product-info">
+                    <h3>Soft Cotton Romper</h3>
+                    <p class="price">Rs. 1,850.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="clothing">
+                <img src="images/clothing4.jpg" alt="Baby Suit">
+                <div class="product-info">
+                    <h3>Formal Baby Suit</h3>
+                    <p class="price">Rs. 4,500.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="clothing">
+                <img src="images/clothing5.webp" alt="Sleepwear">
+                <div class="product-info">
+                    <h3>Nighty Night Pajamas</h3>
+                    <p class="price">Rs. 2,100.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- --- FOOTWEAR (5 Items) --- -->
+            <div class="product-card" data-category="footwear">
+                <img src="images/shoes1.jpg" alt="Baby Shoes">
+                <div class="product-info">
+                    <h3>Soft-Step Baby Shoes</h3>
+                    <p class="price">Rs. 1,850.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="footwear">
+                <img src="images/shoes2.jpg" alt="Sneakers">
+                <div class="product-info">
+                    <h3>Tiny Walker Sneakers</h3>
+                    <p class="price">Rs. 2,400.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="footwear">
+                <img src="images/shoes3.jpg" alt="Sandals">
+                <div class="product-info">
+                    <h3>Summer Comfort Sandals</h3>
+                    <p class="price">Rs. 1,250.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="footwear">
+                <img src="images/shoes4.jpg" alt="Booties">
+                <div class="product-info">
+                    <h3>Woolen Warm Booties</h3>
+                    <p class="price">Rs. 950.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="footwear">
+                <img src="images/shoes5.jpg" alt="Party Shoes">
+                <div class="product-info">
+                    <h3>Golden Party Shoes</h3>
+                    <p class="price">Rs. 2,800.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- --- TOYS & FUN (5 Items) --- -->
+            <div class="product-card" data-category="toys">
+                <div class="badge" style="background: #ce93d8;">Limited</div>
+                <img src="images/toy1.jpg" alt="Plush Toy">
+                <div class="product-info">
+                    <h3>Premium Plush Teddy</h3>
+                    <p class="price">Rs. 2,100.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="toys">
+                <div class="badge" style="background: #a5d6a7;">Educational</div>
+                <img src="images/toy2.jpg" alt="Wooden Set">
+                <div class="product-info">
+                    <h3>Wooden Learning Blocks</h3>
+                    <p class="price">Rs. 4,200.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="toys">
+                <img src="images/toy3.webp" alt="Rattle">
+                <div class="product-info">
+                    <h3>Musical Baby Rattle</h3>
+                    <p class="price">Rs. 850.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="toys">
+                <img src="images/toy4.jpg" alt="Stacker">
+                <div class="product-info">
+                    <h3>Rainbow Ring Stacker</h3>
+                    <p class="price">Rs. 1,450.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="toys">
+                <img src="images/toy5.jpg" alt="Bath Toys">
+                <div class="product-info">
+                    <h3>Rubber Duck Bath Set</h3>
+                    <p class="price">Rs. 1,100.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- --- GEAR & CARE (5 Items) --- -->
+            <div class="product-card" data-category="care">
+                <div class="badge" style="background: #ffab91;">Bestseller</div>
+                <img src="images/care1.jpg" alt="Bedding">
+                <div class="product-info">
+                    <h3>Cosy Nursery Bedding</h3>
+                    <p class="price">Rs. 8,900.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="care">
+                <div class="badge" style="background: #80deea;">Organic</div>
+                <img src="images/care2.webp" alt="Skincare">
+                <div class="product-info">
+                    <h3>Gentle Skincare Kit</h3>
+                    <p class="price">Rs. 2,750.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="care">
+                <img src="images/care3.webp" alt="Stroller">
+                <div class="product-info">
+                    <h3>Lightweight Stroller</h3>
+                    <p class="price">Rs. 15,500.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="care">
+                <img src="images/care4.jpg" alt="Carrier">
+                <div class="product-info">
+                    <h3>Ergonomic Baby Carrier</h3>
+                    <p class="price">Rs. 5,200.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="care">
+                <img src="images/care5.jpg" alt="Diaper Bag">
+                <div class="product-info">
+                    <h3>Multi-pocket Diaper Bag</h3>
+                    <p class="price">Rs. 3,800.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 SDT Baby Store | Designed by MTSD</p>
+        </div>
+    </footer>
+
+    <!-- Filter Script -->
+  
+
+    <script src="shop.js"></script>
+
+</body>
+
+</html>

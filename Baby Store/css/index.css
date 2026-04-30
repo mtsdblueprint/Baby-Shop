@@ -1,0 +1,338 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Navigation */
+.glass-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 60px;
+    z-index: 1000;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Nav Logo Styling */
+.main-logo {
+    height: 60px; /* Nav bar එකට ගැලපෙන උස */
+    width: auto;
+    border-radius: 50%; /* ලෝගෝ එක රවුම් හැඩයට පෙන්වීමට */
+}
+
+.glass-nav ul {
+    display: flex;
+    list-style: none;
+}
+
+.glass-nav ul li { margin: 0 15px; }
+
+.glass-nav ul li a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.glass-nav ul li a:hover { color: #ff80ab; }
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-slideshow {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+}
+
+/* Individual Slides Styling */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.1);
+    /* Animation එක දැන් තත්පර 20ක් (5 images x 4s) */
+    animation: imageAnimation 20s linear infinite;
+}
+
+/* Slide Timing Delays (පින්තූර 5 සඳහා) */
+.slide:nth-child(1) { animation-delay: 0s; }
+.slide:nth-child(2) { animation-delay: 4s; }
+.slide:nth-child(3) { animation-delay: 8s; }
+.slide:nth-child(4) { animation-delay: 12s; }
+.slide:nth-child(5) { animation-delay: 16s; }
+
+/* Animation Logic */
+@keyframes imageAnimation {
+    0% {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+    5% {
+        opacity: 1; /* පෙනෙන්න පටන් ගන්නා අවස්ථාව */
+    }
+    20% {
+        opacity: 1; /* පෙනී පවතින කාලය */
+    }
+    25% {
+        opacity: 0; /* මැකී යන අවස්ථාව */
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+    }
+}
+/* Hero section එකට උඩින් දාන අඳුරු ස්ථරය (Overlay) */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* පින්තූර වලට හානියක් නොවී අකුරු කැපී පෙනෙන්න මේ gradient එක උදව් වෙනවා */
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4));
+    z-index: 2;
+}
+
+/* Hero Content with Logo */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 40px;
+    color: white;
+}
+
+.hero-logo {
+    height: 120px; /* Hero section එකේ ලෝගෝ එකේ ප්‍රමාණය */
+    margin-bottom: 15px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.5);
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 15px 40px;
+    background: #ff80ab;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 128, 171, 0.4);
+}
+
+/* Shop Section Styling */
+.shop-container {
+    padding: 80px 10%;
+    background: #fff;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: #fdfdfd;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.add-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #80deea; /* ලා නිල් පැහැයක් */
+    border: none;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Footer Styles */
+.main-footer {
+    background: #fdf2f5; /* ඉතා ලා රෝස පැහැයක් */
+    padding: 50px 0 20px 0;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255, 128, 171, 0.2);
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-section {
+    flex: 1;
+    margin: 20px;
+    min-width: 200px;
+}
+
+.footer-logo {
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.footer-section h3 {
+    color: #ff80ab;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.footer-section p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    text-decoration: none;
+    color: #666;
+    transition: 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: #ff80ab;
+    padding-left: 5px;
+}
+
+/* Social Icons Simple Styling */
+/* Social Icons Container */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-icons a {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Facebook Color */
+.fb {
+    background-color: #1877F2;
+}
+
+/* TikTok Color */
+.tiktok {
+    background-color: #000000;
+}
+
+/* WhatsApp Color */
+.whatsapp {
+    background-color: #25D366;
+}
+
+/* Hover Effect */
+.social-icons a:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    filter: brightness(1.1);
+}
+
+/* Icons වලට පොඩි animation එකක් */
+.social-icons a i {
+    transition: transform 0.3s ease;
+}
+
+.social-icons a:hover i {
+    transform: rotate(10deg);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.shop-link {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}

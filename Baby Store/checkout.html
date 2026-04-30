@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SDT Baby Store</title>
+    <link rel="stylesheet" href="css/checkout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="glass-nav">
+        <img src="images/SDT.jpeg" alt="Logo" class="main-logo">
+        <a href="cart.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Cart</a>
+    </nav>
+
+    <div class="checkout-container">
+        <div class="checkout-grid">
+            <!-- Delivery Details Form -->
+            <div class="glass-card billing-details">
+                <h2><i class="fas fa-shipping-fast"></i> Delivery Details</h2>
+                <form id="checkout-form">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="cust-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Shipping Address</label>
+                        <textarea id="cust-address" placeholder="Enter your delivery address" required></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="cust-phone" placeholder="07XXXXXXXX" required>
+                    </div>
+
+                    <h3><i class="fas fa-wallet"></i> Payment Method</h3>
+                    <div class="payment-options">
+                        <label class="payment-card">
+                            <input type="radio" name="payment" value="Cash on Delivery" checked>
+                            <div class="card-content">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>Cash on Delivery</span>
+                            </div>
+                        </label>
+                        <label class="payment-card">
+                            <input type="radio" name="payment" value="Bank Transfer">
+                            <div class="card-content">
+                                <i class="fas fa-university"></i>
+                                <span>Bank Transfer</span>
+                            </div>
+                        </label>
+                    </div>
+                    
+
+                    <button type="submit" class="place-order-btn">Place Order via WhatsApp</button>
+                </form>
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <div class="glass-card order-summary">
+                <h2>Order Summary</h2>
+                <div id="summary-items-list" class="summary-items">
+                    <!-- Items load here -->
+                </div>
+                <hr>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">Rs. 0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee</span>
+                    <span>Rs. 500.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Grand Total</span>
+                    <span id="summary-total">Rs. 500.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="checkout.js"></script>
+</body>
+</html>

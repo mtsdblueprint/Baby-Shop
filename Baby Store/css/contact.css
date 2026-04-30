@@ -1,0 +1,360 @@
+/* Google Fonts - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+    background-color: #fdfcfd;
+}
+
+/* --- Floating Background Shapes (Figma Look) --- */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(100px);
+    opacity: 0.5;
+    animation: floatShape 20s infinite alternate;
+}
+
+body::before {
+    background: #ff80ab;
+    top: -50px;
+    right: -50px;
+}
+
+body::after {
+    background: #80deea;
+    bottom: -50px;
+    left: -50px;
+    animation-delay: -5s;
+}
+
+@keyframes floatShape {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 100px) scale(1.2); }
+}
+
+/* --- Glassmorphism Navigation --- */
+.glass-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 60px;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.main-logo {
+    height: 55px;
+    width: auto;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.main-logo:hover { transform: scale(1.1); }
+
+.glass-nav ul {
+    display: flex;
+    list-style: none;
+}
+
+.glass-nav ul li { margin: 0 15px; }
+
+.glass-nav ul li a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    position: relative;
+}
+
+.glass-nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #ff80ab;
+    transition: 0.3s;
+}
+
+.glass-nav ul li a:hover::after { width: 100%; }
+.glass-nav ul li a:hover { color: #ff80ab; }
+
+
+/* Shop Page Specific Styles */
+.shop-page-container {
+    padding: 150px 10% 50px;
+    background-color: #fcfcfc;
+    min-height: 100vh;
+}
+
+.shop-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.shop-header h1 {
+    font-size: 2.8rem;
+    color: #ff80ab;
+    margin-bottom: 10px;
+}
+
+/* --- Contact Page Styles --- */
+.contact-page {
+    padding: 150px 10% 80px;
+    background: transparent;
+    position: relative;
+}
+
+.contact-page .shop-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #ff80ab, #80deea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.contact-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-top: 50px;
+    justify-content: center;
+}
+
+/* --- Premium Glass Cards --- */
+.contact-info-card, .contact-form-card {
+    flex: 1;
+    min-width: 320px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    padding: 40px;
+    border-radius: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.contact-info-card:hover, .contact-form-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(255, 128, 171, 0.1);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.info-item i {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #ff80ab, #ff4081);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    font-size: 1.3rem;
+    box-shadow: 0 10px 20px rgba(255, 64, 129, 0.2);
+}
+
+/* --- Form Improvements --- */
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 18px 25px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,0,0,0.05);
+    background: rgba(255, 255, 255, 0.8);
+    outline: none;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: #ff80ab;
+    background: #fff;
+    box-shadow: 0 10px 20px rgba(255, 128, 171, 0.05);
+}
+
+.send-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(45deg, #80deea, #4dd0e1);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 10px 20px rgba(77, 208, 225, 0.3);
+}
+
+.send-btn:hover {
+    background: linear-gradient(45deg, #ff80ab, #ff4081);
+    transform: scale(1.02);
+    box-shadow: 0 15px 30px rgba(255, 64, 129, 0.4);
+}
+
+/* Social Icons Animation */
+.social-icons a {
+    transition: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.social-icons a:hover {
+    transform: translateY(-10px) rotate(360deg);
+}
+
+
+/* Footer Styles */
+.main-footer {
+    background: #fdf2f5; /* ඉතා ලා රෝස පැහැයක් */
+    padding: 50px 0 20px 0;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255, 128, 171, 0.2);
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-section {
+    flex: 1;
+    margin: 20px;
+    min-width: 200px;
+}
+
+.footer-logo {
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.footer-section h3 {
+    color: #ff80ab;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.footer-section p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    text-decoration: none;
+    color: #666;
+    transition: 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: #ff80ab;
+    padding-left: 5px;
+}
+
+/* Social Icons Simple Styling */
+/* Social Icons Container */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-icons a {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Facebook Color */
+.fb {
+    background-color: #1877F2;
+}
+
+/* TikTok Color */
+.tiktok {
+    background-color: #000000;
+}
+
+/* WhatsApp Color */
+.whatsapp {
+    background-color: #25D366;
+}
+
+/* Hover Effect */
+.social-icons a:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    filter: brightness(1.1);
+}
+
+/* Icons වලට පොඩි animation එකක් */
+.social-icons a i {
+    transition: transform 0.3s ease;
+}
+
+.social-icons a:hover i {
+    transform: rotate(10deg);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    font-size: 0.8rem;
+    color: #999;
+}
